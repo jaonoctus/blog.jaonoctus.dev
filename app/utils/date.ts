@@ -5,6 +5,9 @@ export function formatDate(input?: string): string {
   return new Intl.DateTimeFormat('en', {
     year: 'numeric',
     month: 'long',
-    day: 'numeric'
+    day: 'numeric',
+    // Frontmatter dates are date-only strings, which parse as UTC midnight.
+    // Format in UTC too, or timezones west of UTC show the previous day.
+    timeZone: 'UTC'
   }).format(d)
 }

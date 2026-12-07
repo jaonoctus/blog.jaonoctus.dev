@@ -10,7 +10,7 @@ What I always loved about it is that you learn while you solve. Every stage forc
 
 # Two years from my couch
 
-I solved the puzzle the last two years without even being there in person. After all, I did not have the fucking U.S. visa.
+I solved the puzzle the last two years without even being there in person (to be fair, I had members of my team attending the conference). After all, I did not have the fucking U.S. visa.
 
 This year was different. Tidwell said he would make it harder. And it was special: it would be the last year of the conference. So I rushed to get my visa. I wanted a hat-trick.
 

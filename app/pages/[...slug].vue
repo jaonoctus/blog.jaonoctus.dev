@@ -11,7 +11,10 @@ if (!post.value) {
 
 useSeoMeta({
   title: post.value.title,
-  description: post.value.description
+  description: post.value.description,
+  // Drafts (`*.draft.md`) are reachable by direct link only: keep them out
+  // of search engines too.
+  robots: post.value.stem.endsWith('.draft') ? 'noindex, nofollow' : undefined
 })
 </script>
 

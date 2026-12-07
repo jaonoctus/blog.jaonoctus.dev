@@ -1,9 +1,18 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 
 // Single source of truth for the public site URL.
 // The server plugin (server/plugins/feedme.ts) reads this back out of
 // runtimeConfig to turn relative content paths into absolute feed links.
 const siteUrl = 'https://blog.jaonoctus.dev'
+
+// Drafts are content files named `*.draft.md`. They are hidden from the home
+// page and the feed, so the prerender crawler never finds a link to them.
+// List their routes explicitly so the direct link still works in production.
+const draftRoutes = readdirSync(fileURLToPath(new URL('./content', import.meta.url)))
+  .filter(file => file.endsWith('.draft.md'))
+  .map(file => '/' + file.slice(0, -'.draft.md'.length))
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -39,7 +48,7 @@ export default defineNuxtConfig({
       // empty post list. Prerendering uses the local DB at build time and
       // serves static HTML from the CDN, sidestepping that entirely.
       // crawlLinks follows the homepage's <NuxtLink>s to prerender each post.
-      routes: ['/'],
+      routes: ['/', ...draftRoutes],
       crawlLinks: true
     }
   },

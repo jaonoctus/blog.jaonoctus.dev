@@ -13,7 +13,15 @@ export default (nitroApp: NitroApp) => {
   const feed = useRuntimeConfig().public?.feedme?.feeds?.common?.feed
   const origin = String(feed?.link ?? '').replace(/\/+$/, '')
 
-  nitroApp.hooks.hook('feedme:handle:content:item', ({ item: { get, set } }) => {
+  nitroApp.hooks.hook('feedme:handle:content:item', ({ item: { raw, get, set, del } }) => {
+    // Drafts are files named `*.draft.md`: keep them out of the production
+    // feed. In dev they are included, like on the home page.
+    const stem = (raw() as { stem?: string } | undefined)?.stem
+    if (!import.meta.dev && typeof stem === 'string' && stem.endsWith('.draft')) {
+      del()
+      return
+    }
+
     const item = get()
     if (!item || !origin) return
 

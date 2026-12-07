@@ -1,7 +1,12 @@
 <script setup lang="ts">
-const { data: posts } = await useAsyncData('posts', () =>
-  queryCollection('content').order('date', 'DESC').all()
-)
+const { data: posts } = await useAsyncData('posts', () => {
+  // Drafts are files named `*.draft.md`. They keep their normal URL (Nuxt
+  // Content strips `.draft` from the path). In production they stay off the
+  // post list; in dev they are listed so they are easy to preview.
+  let query = queryCollection('content')
+  if (!import.meta.dev) query = query.where('stem', 'NOT LIKE', '%.draft')
+  return query.order('date', 'DESC').all()
+})
 
 useSeoMeta({
   title: "@jaonoctus' blog",

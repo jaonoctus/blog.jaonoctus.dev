@@ -17,7 +17,7 @@ const draftRoutes = readdirSync(fileURLToPath(new URL('./content', import.meta.u
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['~/assets/css/main.css'],
+  css: ['katex/dist/katex.min.css', '~/assets/css/main.css'],
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
@@ -55,6 +55,13 @@ export default defineNuxtConfig({
   content: {
     build: {
       markdown: {
+        // Math: $inline$ and $$display$$ are parsed by remark-math and
+        // rendered by KaTeX at build time (no client JS). The output carries
+        // hidden MathML for screen readers. The `katex` dependency (for
+        // katex.min.css) must match the KaTeX version rehype-katex bundles,
+        // or the CSS class names won't match and the layout breaks.
+        remarkPlugins: { 'remark-math': {} },
+        rehypePlugins: { 'rehype-katex': {} },
         // Shiki syntax highlighting (ships with @nuxt/content — no extra deps).
         // 'vitesse-dark' has a #121212 background that matches --bg-soft, so
         // code blocks stay quiet against the black theme while keeping colors.

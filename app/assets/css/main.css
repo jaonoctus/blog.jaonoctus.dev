@@ -316,6 +316,10 @@ a:hover {
      on the dark theme */
   background: #ffffff;
 }
+/* artwork drawn for dark backgrounds: opt out of the white backdrop */
+.prose img.dark {
+  background: transparent;
+}
 /* an italic line on its own right after an image reads as a caption */
 .prose img + em,
 .prose p > img + em {

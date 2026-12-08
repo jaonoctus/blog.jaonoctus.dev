@@ -320,6 +320,11 @@ a:hover {
 .prose img.dark {
   background: transparent;
 }
+/* a link on its own line under a code block, like "Run on SageMath" */
+.prose a.sage-run {
+  display: table;
+  margin-left: auto;
+}
 /* an italic line on its own right after an image reads as a caption */
 .prose img + em,
 .prose p > img + em {

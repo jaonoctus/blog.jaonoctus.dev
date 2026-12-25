@@ -64,4 +64,4 @@ I have been working with AI for a long time myself. Believe it or not, since GPT
 
 **TL;DR:** AI solved almost everything, and some of the other teams did not even know what was happening (I am not going to point fingers here).
 
-<!-- TODO: step by step of this year's puzzle -->
+I am not going to walk through this year's puzzle in this post. I will add the actual step-by-step later, either written here or as a recording.

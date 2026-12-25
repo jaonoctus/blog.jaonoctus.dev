@@ -1,6 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { THEME_COLORS, themeInitScript } from './app/utils/theme'
 
 // Single source of truth for the public site URL.
 // The server plugin (server/plugins/feedme.ts) reads this back out of
@@ -27,7 +28,10 @@ export default defineNuxtConfig({
       base: { target: '_blank' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#000000' }
+        { name: 'theme-color', content: THEME_COLORS.dark }
+      ],
+      script: [
+        { key: 'theme-init', innerHTML: themeInitScript, tagPosition: 'head' }
       ],
       link: [
         // Lets readers/feed-readers auto-discover the RSS feed.
@@ -63,10 +67,11 @@ export default defineNuxtConfig({
         remarkPlugins: { 'remark-math': {} },
         rehypePlugins: { 'rehype-katex': {} },
         // Shiki syntax highlighting (ships with @nuxt/content — no extra deps).
-        // 'vitesse-dark' has a #121212 background that matches --bg-soft, so
-        // code blocks stay quiet against the black theme while keeping colors.
         highlight: {
-          theme: 'vitesse-dark',
+          theme: {
+            default: 'vitesse-dark',
+            light: 'github-light'
+          },
           langs: [
             'ts', 'js', 'bash', 'shell', 'json', 'vue',
             'html', 'css', 'markdown', 'diff', 'yaml', 'python', 'rust'

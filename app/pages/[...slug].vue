@@ -19,14 +19,18 @@ useSeoMeta({
 </script>
 
 <template>
-  <article v-if="post" class="prose">
-    <NuxtLink to="/" class="back">← back</NuxtLink>
+  <article v-if="post" class="post">
+    <NuxtLink to="/" class="back">« back to all posts</NuxtLink>
 
     <header class="article-head">
       <h1>{{ post.title }}</h1>
       <time v-if="post.date" class="meta">{{ formatDate(post.date) }}</time>
     </header>
 
-    <ContentRenderer :value="post" />
+    <div class="prose">
+      <ContentRenderer :value="post" />
+    </div>
+
+    <NuxtLink to="/" class="back back--end">« back to all posts</NuxtLink>
   </article>
 </template>

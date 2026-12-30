@@ -735,7 +735,42 @@ html .prose .code-block pre span { background: transparent; }
   .theme-toggle__opt { flex: 1; justify-content: center; }
 
   .stage { padding: 20px 20px 40px; }
-  .sheet { margin: 0; }
+}
+
+/* Big screens: the sheet and its type grow together, so lines stay about as long. */
+@media (min-width: 1440px) {
+  :root { --sheet-width: 960px; --gutter: 40px; }
+  .sheet, .prose { font-size: 21.5px; }
+
+  .section-title { font-size: 38px; }
+  .post-item h2 { font-size: 28px; }
+  .meta { font-size: 16px; }
+  .back { font-size: 18px; }
+  .article-head h1 { font-size: 50px; }
+  .prose h1 { font-size: 34px; }
+  .prose h2 { font-size: 26px; }
+  .prose h3 { font-size: 24px; }
+  .prose h4 { font-size: 21.5px; }
+  .prose pre code { font-size: 15.5px; }
+  .prose table { font-size: 19px; }
+  .prose .footnotes { font-size: 18px; }
+}
+@media (min-width: 1800px) {
+  :root { --sheet-width: 1080px; --gutter: 46px; }
+  .sheet, .prose { font-size: 24px; }
+
+  .section-title { font-size: 43px; }
+  .post-item h2 { font-size: 32px; }
+  .meta { font-size: 17px; }
+  .back { font-size: 20px; }
+  .article-head h1 { font-size: 56px; }
+  .prose h1 { font-size: 38px; }
+  .prose h2 { font-size: 29px; }
+  .prose h3 { font-size: 26.5px; }
+  .prose h4 { font-size: 24px; }
+  .prose pre code { font-size: 17px; }
+  .prose table { font-size: 21px; }
+  .prose .footnotes { font-size: 20px; }
 }
 @media (max-width: 899px) {
   .hero {
